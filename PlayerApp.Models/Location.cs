@@ -9,4 +9,16 @@ public class Location
     {
         return $"{{ \"X\" : {X} , \"Y\" : {Y} }}";
     }
+
+    public Location WithX(int x)
+    {
+        X = x;
+        return this;
+    }
+    
+    public Location WithY(int y)
+    {
+        Y = y;
+        return this;
+    }
 }

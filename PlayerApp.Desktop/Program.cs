@@ -1,7 +1,7 @@
 ﻿using System;
 using Avalonia;
 using Avalonia.Controls;
-using ReactiveUI.Avalonia;
+//using ReactiveUI.Avalonia;
 
 namespace PlayerApp.Desktop;
 
@@ -19,6 +19,6 @@ sealed class Program
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
-            .UseReactiveUI()
+           // .UseReactiveUI()
             .LogToTrace();
 }

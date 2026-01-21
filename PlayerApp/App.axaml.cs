@@ -1,16 +1,12 @@
-using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
 using Avalonia.Markup.Xaml;
-//using Microsoft.Extensions.DependencyInjection;
-using PlayerApp.Services;
 using PlayerApp.ViewModels;
 using PlayerApp.Views;
-using ReactiveUI;
-using Splat;
-
+using PlayerApp.Services;
 
 namespace PlayerApp;
 
@@ -23,19 +19,8 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        
-        LibVLCSharp.Shared.Core.Initialize();
+         ServiceCollectionExtensions.AddCommonServices();
 
-        //var serviceColleciolnt = new ServiceCollection();
-        // serviceColleciolnt.AddCommonServices();
-
-        //App.ServiceProvider = serviceColleciolnt.BuildServiceProvider();
-        
-        ServiceCollectionExtensions.AddCommonServices();
-
-        var mainWindowViewModel = new MainWindowViewModel();
-        Locator.CurrentMutable.RegisterLazySingleton(()=> mainWindowViewModel, typeof(IScreen));
-        
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
@@ -43,15 +28,19 @@ public partial class App : Application
             DisableAvaloniaDataAnnotationValidation();
             desktop.MainWindow = new MainWindow
             {
-                DataContext = mainWindowViewModel
+                DataContext = new MainViewModel()
+            };
+        }
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
+        {
+            singleViewPlatform.MainView = new MainView
+            {
+                DataContext = new MainViewModel()
             };
         }
 
         base.OnFrameworkInitializationCompleted();
     }
-
-    //public static ServiceProvider ServiceProvider { get; set; }
-
 
     private void DisableAvaloniaDataAnnotationValidation()
     {
@@ -64,11 +53,5 @@ public partial class App : Application
         {
             BindingPlugins.DataValidators.Remove(plugin);
         }
-    }
-
-
-    private void NativeMenuItem_OnClick(object? sender, EventArgs e)
-    {
-        
     }
 }

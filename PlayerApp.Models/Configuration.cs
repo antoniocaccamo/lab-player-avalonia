@@ -8,7 +8,8 @@ namespace PlayerApp.Models
 
         public LinkedList<Screen>  Screens { get; set; } = new LinkedList<Screen>();
         
-
+        
+        
         public override string ToString()
         {
             return $"{{ \"Size\" :  {Size} , \"Location\" : {Location} , \"Screens\" : {Screens} }}";

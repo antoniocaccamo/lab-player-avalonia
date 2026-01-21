@@ -3,96 +3,15 @@
         xmlns:vm="using:PlayerApp.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:rxui="http://reactiveui.net"
-        xmlns:app="clr-namespace:PlayerApp"
+        x:DataType="vm:MainViewModel"
+        xmlns:v="clr-namespace:PlayerApp.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PlayerApp.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        xmlns:views="clr-namespace:PlayerApp.Views"
         Icon="/Assets/avalonia-logo.ico"
-        Title="PlayerApp">
-
-
-    <Design.DataContext>
-        <vm:MainWindowViewModel />
-    </Design.DataContext>
-    
-    <!-- <TrayIcon.Icons> -->
-    <!--     <TrayIcons> -->
-    <!--         <TrayIcon Icon="/Assets/avalonia-logo.ico" -->
-    <!--                   ToolTipText="Avalonia Tray Icon ToolTip"> -->
-    <!--             <TrayIcon.Menu> -->
-    <!--                 <NativeMenu> -->
-    <!--                     <NativeMenuItem Header="Close" Click="FileClose_OnClick" /> -->
-    <!--                 </NativeMenu> -->
-    <!--             </TrayIcon.Menu> -->
-    <!--         </TrayIcon> -->
-    <!--     </TrayIcons> -->
-    <!-- </TrayIcon.Icons> -->
-    
-    <DockPanel>
+        Title="PlayerApp"
         
-        
-        
-    
-
-    <NativeMenu.Menu>
-        <NativeMenu>
-            <NativeMenuItem Header="File" IsVisible="true">
-                <NativeMenu>
-                    <NativeMenuItem Header="Close"  Click="NativeMenuItem_OnClickFileClose_OnClick" Gesture="Meta+C" />
-                </NativeMenu>
-            </NativeMenuItem>
-        </NativeMenu>
-    </NativeMenu.Menu>
-    
-    
-          
-    <Menu DockPanel.Dock="Top">
-        <MenuItem Header="_File">
-            <!-- <MenuItem Header="Show Screens" Command="{Binding ShowScreensSettingCommand}"/> -->
-            <!-- <MenuItem Header="Show Library" Command="{Binding ShowLibraryCommand}"/> -->
-            <Separator/>
-            <MenuItem Header="_Exit" Click="FileClose_OnClick"/>
-        </MenuItem>
-    </Menu>
-            
-            
-
-    <Grid DockPanel.Dock="Bottom" RowDefinitions="Auto, *">
-
-       
-        
-  
-        <TabControl Grid.Row="1" ItemsSource="{Binding ScreenViewModels }">
-            <TabControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:ScreenSettingViewModel">
-                    <TextBlock Text="{Binding Title}" />
-                </DataTemplate>
-            </TabControl.ItemTemplate>
-            <TabControl.ContentTemplate>
-                <DataTemplate x:DataType="vm:ScreenSettingViewModel">
-                    <views:ScreenSettingView DataContext="{Binding}" />
-                </DataTemplate>
-            </TabControl.ContentTemplate>
-        </TabControl>
-        
-        <!-- <TabStrip ItemsSource="{Binding ScreenSettingViewModels}" Grid.Row="1"> -->
-        <!--     <TabStrip.ItemTemplate> -->
-        <!--         <DataTemplate x:DataType="vm:ScreenSettingViewModel"> -->
-        <!--             <StackPanel> -->
-        <!--             <TextBlock Text="{Binding Title}" /> -->
-        <!--             <views:ScreenSetting DataContext="{Binding}" /> -->
-        <!--             </StackPanel> -->
-        <!--         </DataTemplate> -->
-        <!--     </TabStrip.ItemTemplate> -->
-        <!-- </TabStrip> -->
-        
-     
-    </Grid>
-        
-        
-    </DockPanel>
-
-
+        Width="{Binding Width}"
+        Height="{Binding Height}"
+        >
+        <v:MainView DataContext="{Binding}" />
 </Window>
